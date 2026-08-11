@@ -1,0 +1,28 @@
+## .NET
+bin/
+obj/
+publish/
+dist/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+*.nupkg
+project.lock.json
+artifacts/
+TestResults/
+
+## OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+## IDE
+.idea/
+*.swp
+*~
+
+## Local
+*.log
+.graphify_python

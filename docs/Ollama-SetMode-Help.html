@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ollama-SetMode — Complete Help</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a2332;
+      --border: #2d3a4d;
+      --text: #e7ecf3;
+      --muted: #9aa8bc;
+      --accent: #5b9fd4;
+      --green: #3ecf8e;
+      --amber: #e6b84d;
+      --red: #e06c75;
+      --code-bg: #0b1016;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    header {
+      background: linear-gradient(135deg, #1a2a3a 0%, #0f1419 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 1.5rem 1.5rem;
+    }
+    header h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.75rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+    header p { margin: 0; color: var(--muted); max-width: 52rem; }
+    .wrap { max-width: 52rem; margin: 0 auto; padding: 1.5rem; }
+    nav {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+    nav h2 { margin: 0 0 0.5rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    nav ul { margin: 0; padding-left: 1.2rem; columns: 2; gap: 2rem; }
+    nav a { color: var(--accent); text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    @media (max-width: 640px) { nav ul { columns: 1; } }
+    h2 {
+      margin: 2rem 0 0.75rem;
+      font-size: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+    }
+    h3 { margin: 1.25rem 0 0.5rem; font-size: 1.05rem; color: #c5d4e8; }
+    p, li { color: var(--text); }
+    .muted { color: var(--muted); }
+    code, kbd {
+      font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+      font-size: 0.9em;
+    }
+    code {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.1em 0.35em;
+    }
+    kbd {
+      background: #243044;
+      border: 1px solid var(--border);
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      padding: 0.05em 0.4em;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+    pre code { background: none; border: none; padding: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.25rem;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--panel); color: #c5d4e8; font-weight: 600; }
+    tr:nth-child(even) td { background: rgba(26, 35, 50, 0.45); }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+    .badge-gpu { background: #1e3a5f; color: #7ec8ff; }
+    .badge-apu { background: #1e3d32; color: #6ee7b7; }
+    .badge-hybrid { background: #3d2e1e; color: #fbbf24; }
+    .badge-cpu { background: #333; color: #d1d5db; }
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: var(--panel);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1rem;
+      margin: 1rem 0;
+    }
+    .callout.warn { border-left-color: var(--amber); }
+    .callout.ok { border-left-color: var(--green); }
+    .callout.bad { border-left-color: var(--red); }
+    .callout strong { display: block; margin-bottom: 0.25rem; }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Ollama-SetMode — Complete Help</h1>
+      <p>
+        Standalone Windows tool to switch Ollama’s compute backend between
+        <strong>GPU (RX 6700S)</strong>, <strong>APU (680M)</strong>,
+        <strong>Hybrid</strong>, and <strong>CPU</strong>.
+        Sibling of <code>Ollama680M-ApuFix</code>; uses the same Core mode and Vulkan services as OllamaToolkit.
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav>
+      <h2>Contents</h2>
+      <ul>
+        <li><a href="#quick-start">Quick start</a></li>
+        <li><a href="#commands">All commands</a></li>
+        <li><a href="#modes">The four modes</a></li>
+        <li><a href="#env">Environment variables</a></li>
+        <li><a href="#aliases">Aliases</a></li>
+        <li><a href="#install">Install / PATH / uninstall</a></li>
+        <li><a href="#workaround">680M Vulkan workaround</a></li>
+        <li><a href="#devices">Vulkan indices vs Task Manager</a></li>
+        <li><a href="#fifth-mode">Fifth mode (GPU+APU+CPU)?</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#troubleshoot">Troubleshooting</a></li>
+        <li><a href="#related">Related tools</a></li>
+        <li><a href="#paths">File locations</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="quick-start">Quick start</h2>
+    <ol>
+      <li>Open a <strong>new</strong> terminal (PowerShell or cmd) so PATH is refreshed.</li>
+      <li>Run interactive menu: <code>Ollama-SetMode</code></li>
+      <li>Or set a mode directly:
+        <pre><code>Ollama-SetMode gpu
+Ollama-SetMode apu
+Ollama-SetMode hybrid
+Ollama-SetMode cpu</code></pre>
+      </li>
+      <li>Confirm with <kbd>Y</kbd> (or pass <code>--force</code> to skip).</li>
+      <li>Ollama is restarted by default so the new env vars take effect.</li>
+      <li>Check: <code>Ollama-SetMode --status</code></li>
+    </ol>
+    <p class="muted">Short name after install: <code>set-mode</code> (same program).</p>
+
+    <h2 id="commands">All commands</h2>
+    <table>
+      <thead>
+        <tr><th>Command</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Ollama-SetMode</code></td>
+          <td>Interactive menu: choose GPU / APU / Hybrid / CPU.</td>
+        </tr>
+        <tr>
+          <td><code>Ollama-SetMode gpu</code></td>
+          <td>Discrete GPU only (RX 6700S on this laptop class).</td>
+        </tr>
+        <tr>
+          <td><code>Ollama-SetMode apu</code></td>
+          <td>APU / iGPU only (680M) and apply 680M system Vulkan-loader workaround.</td>
+        </tr>
+        <tr>
+          <td><code>Ollama-SetMode hybrid</code></td>
+          <td>Both GPUs via Vulkan multi-device; also applies 680M workaround (iGPU involved).</td>
+        </tr>
+        <tr>
+          <td><code>Ollama-SetMode cpu</code></td>
+          <td>CPU only — Vulkan/HIP disabled for inference.</td>
+        </tr>
+        <tr>
+          <td><code>Ollama-SetMode --status</code><br /><code>-s</code> / <code>status</code></td>
+          <td>Show 680M workaround state, detected mode, Vulkan map, managed user env vars, install PATH status.</td>
+        </tr>
+        <tr>
+          <td><code>Ollama-SetMode --devices</code><br /><code>devices</code> / <code>vulkan-devices</code></td>
+          <td>Print discovered APU/GPU Vulkan indices and hybrid value.</td>
+        </tr>
+        <tr>
+          <td><code>Ollama-SetMode --no-restart</code><br /><code>-n</code></td>
+          <td>Write user environment variables only; do <em>not</em> restart Ollama. Restart manually later.</td>
+        </tr>
+        <tr>
+          <td><code>Ollama-SetMode --force</code><br /><code>-f</code></td>
+          <td>Skip the Yes/No confirmation prompt.</td>
+        </tr>
+        <tr>
+          <td><code>Ollama-SetMode --disable-workaround</code></td>
+          <td>Restore Ollama’s bundled <code>vulkan-1.dll</code> (does not change mode env vars).</td>
+        </tr>
+        <tr>
+          <td><code>Ollama-SetMode --install</code><br /><code>install</code></td>
+          <td>Copy exe to <code>%LOCALAPPDATA%\Programs\Ollama-SetMode\</code>, add to user PATH, create Start Menu shortcut.</td>
+        </tr>
+        <tr>
+          <td><code>Ollama-SetMode --uninstall</code><br /><code>uninstall</code></td>
+          <td>Remove PATH entry, install folder files (best effort), Start Menu shortcut.</td>
+        </tr>
+        <tr>
+          <td><code>Ollama-SetMode --help</code><br /><code>-h</code> / <code>help</code></td>
+          <td>Print short CLI usage to the console.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Flags can be combined with a mode, e.g. <code>Ollama-SetMode gpu --force --no-restart</code>.</p>
+
+    <h2 id="modes">The four modes</h2>
+    <p>Modes are presets from <code>ModeDefinitionService</code> in OllamaToolkit.Core. They set Windows <strong>user</strong> environment variables that Ollama reads at <strong>process start</strong>.</p>
+
+    <h3><span class="badge badge-gpu">GPU</span> Discrete GPU only (RX 6700S)</h3>
+    <ul>
+      <li>Vulkan on the discrete GPU only.</li>
+      <li>Usually fastest for most models when VRAM is enough.</li>
+      <li>Does <strong>not</strong> require the 680M workaround.</li>
+      <li>Typical: <code>OLLAMA_VULKAN=1</code>, <code>GGML_VK_VISIBLE_DEVICES=&lt;dGPU index&gt;</code>, <code>OLLAMA_IGPU_ENABLE=0</code>.</li>
+    </ul>
+
+    <h3><span class="badge badge-apu">APU</span> Integrated GPU only (680M)</h3>
+    <ul>
+      <li>Vulkan on the iGPU only.</li>
+      <li>Applies the <strong>680M system Vulkan loader workaround</strong> so Ollama can see/use the iGPU correctly on Windows.</li>
+      <li>Sets <code>OLLAMA_IGPU_ENABLE=1</code> and often <code>OLLAMA_NUM_GPU=999</code>.</li>
+      <li>Good for lighter models or when you want the dGPU free for games/display.</li>
+    </ul>
+
+    <h3><span class="badge badge-hybrid">Hybrid</span> iGPU + dGPU</h3>
+    <ul>
+      <li>Exposes both Vulkan devices (e.g. <code>GGML_VK_VISIBLE_DEVICES=0,1</code>).</li>
+      <li>Also applies the 680M workaround because the iGPU is involved.</li>
+      <li>Useful for larger models that benefit from multi-GPU layer placement.</li>
+      <li>If combined VRAM is still too small, remaining layers use system RAM automatically.</li>
+    </ul>
+
+    <h3><span class="badge badge-cpu">CPU</span> CPU only</h3>
+    <ul>
+      <li>Disables Vulkan and HIP-style GPU visibility (<code>OLLAMA_VULKAN=0</code>, visibility vars <code>-1</code>).</li>
+      <li>Best for troubleshooting, fallback when GPU modes fail, or pure CPU runs.</li>
+      <li>Slowest for large generative models.</li>
+    </ul>
+
+    <div class="callout warn">
+      <strong>Important</strong>
+      Ollama only reads these environment variables when the <code>ollama</code> process starts.
+      The tool restarts Ollama by default after applying a mode. Use <code>--no-restart</code> only if you will restart yourself.
+    </div>
+
+    <h2 id="env">Environment variables (managed)</h2>
+    <p>These user-scope variables are set (or cleared) by each mode:</p>
+    <table>
+      <thead>
+        <tr><th>Variable</th><th>Role</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>OLLAMA_VULKAN</code></td>
+          <td><code>1</code> = use Vulkan backend; <code>0</code> = CPU path (no Vulkan).</td>
+        </tr>
+        <tr>
+          <td><code>GGML_VK_VISIBLE_DEVICES</code></td>
+          <td>Which Vulkan GPU index(es) Ollama/ggml may use. Single index or comma list (Hybrid).</td>
+        </tr>
+        <tr>
+          <td><code>OLLAMA_IGPU_ENABLE</code></td>
+          <td><code>1</code> when iGPU (APU/Hybrid) should be allowed; <code>0</code> for discrete-only.</td>
+        </tr>
+        <tr>
+          <td><code>OLLAMA_NUM_GPU</code></td>
+          <td>Set high for APU mode in this toolkit; cleared for other modes.</td>
+        </tr>
+        <tr>
+          <td><code>HIP_VISIBLE_DEVICES</code></td>
+          <td>Forced to <code>-1</code> so HIP/ROCm does not fight Vulkan on AMD Windows setups.</td>
+        </tr>
+        <tr>
+          <td><code>ROCR_VISIBLE_DEVICES</code></td>
+          <td>Also forced to <code>-1</code> in toolkit presets.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Mode apply also saves a backup of prior managed env (via Core <code>EnvBackupService</code>) when enabled.</p>
+
+    <h2 id="aliases">Mode name aliases</h2>
+    <table>
+      <thead>
+        <tr><th>You type</th><th>Resolves to</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>gpu</code>, <code>dgpu</code>, <code>6700s</code>, <code>6700</code>, <code>discrete</code></td><td>GPU</td></tr>
+        <tr><td><code>apu</code>, <code>igpu</code>, <code>680m</code>, <code>680</code>, <code>integrated</code></td><td>APU</td></tr>
+        <tr><td><code>hybrid</code>, <code>both</code>, <code>multi</code></td><td>Hybrid</td></tr>
+        <tr><td><code>cpu</code>, <code>cpu-only</code>, <code>cpuonly</code></td><td>CPU</td></tr>
+      </tbody>
+    </table>
+    <p>Standard enum names also work: <code>GPU</code>, <code>APU</code>, <code>Hybrid</code>, <code>CPU</code> (case-insensitive).</p>
+    <p>Installed short alias: <code>set-mode</code> → same executable as <code>Ollama-SetMode</code>.</p>
+
+    <h2 id="install">Install, PATH, uninstall</h2>
+    <h3>Install</h3>
+    <pre><code>Ollama-SetMode --install</code></pre>
+    <ul>
+      <li>Copies the current EXE to<br />
+        <code>%LOCALAPPDATA%\Programs\Ollama-SetMode\Ollama-SetMode.exe</code></li>
+      <li>Also copies <code>set-mode.exe</code> (same binary).</li>
+      <li>Adds that folder to your <strong>user</strong> PATH.</li>
+      <li>Creates a Start Menu shortcut: “Ollama Set Mode”.</li>
+    </ul>
+    <div class="callout">
+      <strong>New terminal required</strong>
+      After install (or PATH changes), open a new terminal window before relying on <code>Ollama-SetMode</code> by name.
+    </div>
+
+    <h3>Uninstall</h3>
+    <pre><code>Ollama-SetMode --uninstall</code></pre>
+    <p>Removes PATH entry, best-effort deletes install files, removes Start Menu link. Does not reverse Ollama mode env vars; switch to a desired mode first if needed.</p>
+
+    <h2 id="workaround">680M Vulkan workaround</h2>
+    <p>
+      Some Ollama Windows builds ship a bundled <code>vulkan-1.dll</code> that prevents reliable use of the Radeon 680M.
+      The toolkit renames/disables the bundled loader so Ollama uses the system loader under
+      <code>C:\Windows\System32\vulkan-1.dll</code>.
+    </p>
+    <ul>
+      <li><strong>Applied automatically</strong> when you choose <strong>APU</strong> or <strong>Hybrid</strong>.</li>
+      <li><strong>Not applied</strong> for pure <strong>GPU</strong> or <strong>CPU</strong> mode (not required for those).</li>
+      <li><code>--status</code> shows whether the workaround is active, backup present, versions, last applied time.</li>
+      <li><code>--disable-workaround</code> restores the bundled loader only (mode env unchanged).</li>
+      <li>After an <strong>Ollama update</strong>, the bundled loader may return — re-run <code>apu</code> or <code>hybrid</code>, or use <code>Ollama680M-ApuFix</code>.</li>
+    </ul>
+
+    <h2 id="devices">Vulkan indices vs Task Manager</h2>
+    <pre><code>Ollama-SetMode --devices</code></pre>
+    <p>
+      Ollama uses <strong>Vulkan device indices</strong> from <code>vulkaninfo</code> / toolkit discovery,
+      not necessarily the same numbering as Task Manager’s “GPU 0 / GPU 1” labels.
+    </p>
+    <div class="callout ok">
+      <strong>Typical Rembrandt + 6700S laptop</strong>
+      Discrete RX 6700S is often Vulkan index 0 and Task Manager “GPU 0”;
+      Radeon 680M is often Vulkan index 1. Always trust <code>--devices</code> over memory.
+    </div>
+    <p>Hybrid sets <code>GGML_VK_VISIBLE_DEVICES</code> to both indices (e.g. <code>0,1</code>).</p>
+
+    <h2 id="fifth-mode">Is there a 5th mode (GPU + APU + CPU)?</h2>
+    <div class="callout bad">
+      <strong>No separate “triple accelerator” mode</strong>
+      Ollama’s public env model only selects Vulkan device indices. CPU is not a Vulkan device you can list next to GPU and APU.
+    </div>
+    <ul>
+      <li><strong>Hybrid</strong> already enables both GPUs.</li>
+      <li>When layers do not fit in VRAM, Ollama/llama.cpp keeps remaining work in <strong>system RAM</strong> (CPU host). That is automatic overflow, not a named triple-device schedule.</li>
+      <li><strong>CPU</strong> mode turns GPU acceleration off entirely.</li>
+    </ul>
+    <p>So the four modes cover the real switcher surface; Hybrid is the closest to “use everything available.”</p>
+
+    <h2 id="examples">Examples</h2>
+    <pre><code># Interactive picker
+Ollama-SetMode
+
+# Fastest path for most models on the 6700S
+Ollama-SetMode gpu --force
+
+# 680M only (workaround + APU env + restart)
+Ollama-SetMode apu --force
+
+# Both GPUs
+Ollama-SetMode hybrid --force
+
+# CPU fallback
+Ollama-SetMode cpu --force
+
+# Change env only; restart Ollama yourself later
+Ollama-SetMode gpu --force --no-restart
+
+# Aliases
+set-mode 6700s --force
+set-mode 680m --force
+set-mode both --force
+
+# Diagnostics
+Ollama-SetMode --status
+Ollama-SetMode --devices</code></pre>
+
+    <h2 id="troubleshoot">Troubleshooting</h2>
+    <table>
+      <thead>
+        <tr><th>Symptom</th><th>What to try</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Ollama-SetMode</code> not found</td>
+          <td>Open a <strong>new</strong> terminal; or run full path:<br />
+            <code>%LOCALAPPDATA%\Programs\Ollama-SetMode\Ollama-SetMode.exe</code><br />
+            Re-run <code>--install</code> if needed.</td>
+        </tr>
+        <tr>
+          <td>Mode applied but still old behavior</td>
+          <td>Ensure Ollama was restarted (avoid <code>--no-restart</code> unless intentional). Check <code>--status</code>. Fully quit tray Ollama and start again.</td>
+        </tr>
+        <tr>
+          <td>APU / 680M not used</td>
+          <td>Run <code>apu --force</code>. Check workaround <code>ACTIVE</code> in <code>--status</code>. Re-apply after Ollama updates. Confirm index with <code>--devices</code>.</td>
+        </tr>
+        <tr>
+          <td><code>vulkaninfo</code> discovery failed</td>
+          <td>Status may show fallback indices (APU=0, GPU=1). Install/update AMD Vulkan drivers; ensure <code>vulkaninfo.exe</code> is available.</td>
+        </tr>
+        <tr>
+          <td>OOM / crashes on large models</td>
+          <td>Try <code>hybrid</code> or smaller quant; or <code>cpu</code> for reliability. Use the full OllamaToolkit GUI for benchmarks.</td>
+        </tr>
+        <tr>
+          <td>Want to undo workaround only</td>
+          <td><code>Ollama-SetMode --disable-workaround</code> then restart Ollama. Switch mode separately if needed.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="related">Related tools</h2>
+    <table>
+      <thead>
+        <tr><th>Tool</th><th>Role</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Ollama-SetMode</code> / <code>set-mode</code></td>
+          <td>This tool — switch any of the four modes from a terminal.</td>
+        </tr>
+        <tr>
+          <td><code>Ollama680M-ApuFix</code> / <code>apu-fix</code></td>
+          <td>One-shot: 680M workaround + <strong>APU only</strong>. No GPU/Hybrid/CPU menu.</td>
+        </tr>
+        <tr>
+          <td><code>OllamaToolkit.App</code> (GUI)</td>
+          <td>Full WPF manager: mode cards, models, benchmarks, AI features.</td>
+        </tr>
+        <tr>
+          <td><code>OllamaToolkit.Cli</code></td>
+          <td>Dev CLI: <code>set-mode</code>, <code>status</code>, <code>vulkan-devices</code>, etc. (framework-dependent).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="paths">File locations</h2>
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Path</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Installed EXE</td>
+          <td><code>%LOCALAPPDATA%\Programs\Ollama-SetMode\Ollama-SetMode.exe</code></td>
+        </tr>
+        <tr>
+          <td>Short alias</td>
+          <td><code>%LOCALAPPDATA%\Programs\Ollama-SetMode\set-mode.exe</code></td>
+        </tr>
+        <tr>
+          <td>This help file</td>
+          <td><code>%LOCALAPPDATA%\Programs\Ollama-SetMode\Ollama-SetMode-Help.html</code></td>
+        </tr>
+        <tr>
+          <td>Start Menu</td>
+          <td>Programs → “Ollama Set Mode”</td>
+        </tr>
+        <tr>
+          <td>Source project</td>
+          <td><code>src\OllamaToolkit.ModeSwitch\</code> in the Ollama-AMD-Vulkan repo</td>
+        </tr>
+        <tr>
+          <td>Publish folder (repo)</td>
+          <td><code>publish\Ollama-SetMode\</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer>
+      <p>
+        Ollama-SetMode v1.0 — part of the Ollama AMD Vulkan / OllamaToolkit project.<br />
+        For console summary: <code>Ollama-SetMode --help</code>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
